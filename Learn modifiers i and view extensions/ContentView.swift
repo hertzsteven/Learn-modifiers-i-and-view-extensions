@@ -7,120 +7,6 @@
 
 import SwiftUI
 
-// MARK: - View Modifiers
-
-struct StyledText: ViewModifier {
-    var font: Font
-    var weight: Font.Weight
-    var color: Color
-    var alignment: TextAlignment
-    var lineLimit: Int?
-    var lineSpacing: CGFloat?
-    
-    func body(content: Content) -> some View {
-        content
-            .font(font)
-            .fontWeight(weight)
-            .foregroundColor(color)
-            .multilineTextAlignment(alignment)
-            .lineLimit(lineLimit)
-            .apply { view in
-                if let spacing = lineSpacing {
-                    view.lineSpacing(spacing)
-                } else {
-                    view
-                }
-            }
-    }
-}
-
-struct TitleStyle: ViewModifier {
-    var color: Color
-    var alignment: TextAlignment
-    
-    func body(content: Content) -> some View {
-        content
-            .font(.title)
-            .fontWeight(.bold)
-            .foregroundColor(color)
-            .multilineTextAlignment(alignment)
-    }
-}
-
-struct HeadlineStyle: ViewModifier {
-    var color: Color
-    var alignment: TextAlignment
-    
-    func body(content: Content) -> some View {
-        content
-            .font(.headline)
-            .fontWeight(.semibold)
-            .foregroundColor(color)
-            .multilineTextAlignment(alignment)
-    }
-}
-
-struct CaptionStyle: ViewModifier {
-    var color: Color
-    var opacity: Double
-    
-    func body(content: Content) -> some View {
-        content
-            .font(.caption)
-            .foregroundColor(color)
-            .opacity(opacity)
-    }
-}
-
-struct TextCard: ViewModifier {
-    var backgroundColor: Color
-    var cornerRadius: CGFloat
-    var shadowRadius: CGFloat
-    var padding: EdgeInsets
-    
-    func body(content: Content) -> some View {
-        content
-            .padding(padding)
-            .background(backgroundColor)
-            .cornerRadius(cornerRadius)
-            .shadow(radius: shadowRadius)
-    }
-}
-
-// New: Emphasized text style
-struct EmphasizedText: ViewModifier {
-    var color: Color
-    var backgroundColor: Color
-    
-    func body(content: Content) -> some View {
-        content
-            .fontWeight(.semibold)
-            .foregroundColor(color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(backgroundColor)
-            .cornerRadius(6)
-    }
-}
-
-// New: Truncated text with ellipsis
-struct TruncatedText: ViewModifier {
-    var lineLimit: Int
-    var reservesSpace: Bool
-    
-    func body(content: Content) -> some View {
-        content
-            .lineLimit(lineLimit)
-            .truncationMode(.tail)
-            .apply { view in
-                if reservesSpace {
-                    view.fixedSize(horizontal: false, vertical: true)
-                } else {
-                    view
-                }
-            }
-    }
-}
 
 // MARK: - View Extension
 
@@ -191,38 +77,9 @@ extension View {
     ) -> some View {
         modifier(TruncatedText(lineLimit: lineLimit, reservesSpace: reservesSpace))
     }
-    
-    // Helper for conditional modifiers
-    @ViewBuilder
-    func apply<V: View>(@ViewBuilder _ transform: (Self) -> V) -> some View {
-        transform(self)
-    }
 }
 
-// MARK: - Semantic Text Styles (bonus suggestion)
 
-extension View {
-    /// For error messages
-    func errorText() -> some View {
-        self.styledText(font: .callout, weight: .medium, color: .red)
-    }
-    
-    /// For success messages
-    func successText() -> some View {
-        self.styledText(font: .callout, weight: .medium, color: .green)
-    }
-    
-    /// For warning messages
-    func warningText() -> some View {
-        self.styledText(font: .callout, weight: .medium, color: .orange)
-    }
-    
-    /// For placeholder text
-    func placeholderText() -> some View {
-        self.styledText(font: .body, color: .secondary)
-            .opacity(0.6)
-    }
-}
 
 // MARK: - Example Usage
 
