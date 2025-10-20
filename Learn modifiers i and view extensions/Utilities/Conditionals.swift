@@ -27,4 +27,17 @@ extension View {
             self
         }
     }
+    @ViewBuilder
+    func `ifBorder` (_ shouldApply: Bool,
+                     color: Color = .blue,
+                     width: CGFloat = 2)
+    -> some View {
+        if shouldApply {
+            self.border(color, width: width)
+            
+        } else {
+            self
+        }
+    }
+    
 }

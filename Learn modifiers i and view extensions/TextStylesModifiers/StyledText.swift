@@ -5,6 +5,7 @@
 //  Created by Steven Hertz on 10/19/25.
 //
 
+
 import SwiftUI
 
 /// A configurable text style that centralizes common text modifiers (font, weight, color, alignment, line limit, spacing).

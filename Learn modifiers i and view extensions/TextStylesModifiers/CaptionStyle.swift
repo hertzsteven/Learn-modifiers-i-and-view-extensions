@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+
 /// Preset for small, secondary text (.caption) with color and adjustable opacity.
 struct CaptionStyle: ViewModifier {
     var color: Color

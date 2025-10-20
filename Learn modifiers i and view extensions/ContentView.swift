@@ -7,80 +7,6 @@
 
 import SwiftUI
 
-
-// MARK: - View Extension
-
-extension View {
-    func styledText(
-        font: Font = .body,
-        weight: Font.Weight = .regular,
-        color: Color = .primary,
-        alignment: TextAlignment = .leading,
-        lineLimit: Int? = nil,
-        lineSpacing: CGFloat? = nil
-    ) -> some View {
-        modifier(StyledText(
-            font: font,
-            weight: weight,
-            color: color,
-            alignment: alignment,
-            lineLimit: lineLimit,
-            lineSpacing: lineSpacing
-        ))
-    }
-    
-    func titleStyle(
-        color: Color = .primary,
-        alignment: TextAlignment = .leading
-    ) -> some View {
-        modifier(TitleStyle(color: color, alignment: alignment))
-    }
-    
-    func headlineStyle(
-        color: Color = .primary,
-        alignment: TextAlignment = .leading
-    ) -> some View {
-        modifier(HeadlineStyle(color: color, alignment: alignment))
-    }
-    
-    func captionStyle(
-        color: Color = .secondary,
-        opacity: Double = 1.0
-    ) -> some View {
-        modifier(CaptionStyle(color: color, opacity: opacity))
-    }
-    
-    func textCard(
-        backgroundColor: Color = Color(.systemGray6),
-        cornerRadius: CGFloat = 10,
-        shadowRadius: CGFloat = 0,
-        padding: EdgeInsets = EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16)
-    ) -> some View {
-        modifier(TextCard(
-            backgroundColor: backgroundColor,
-            cornerRadius: cornerRadius,
-            shadowRadius: shadowRadius,
-            padding: padding
-        ))
-    }
-    
-    func emphasized(
-        color: Color = .white,
-        backgroundColor: Color = .blue
-    ) -> some View {
-        modifier(EmphasizedText(color: color, backgroundColor: backgroundColor))
-    }
-    
-    func truncated(
-        lineLimit: Int = 1,
-        reservesSpace: Bool = false
-    ) -> some View {
-        modifier(TruncatedText(lineLimit: lineLimit, reservesSpace: reservesSpace))
-    }
-}
-
-
-
 // MARK: - Example Usage
 
 struct ContentView: View {
@@ -121,6 +47,10 @@ struct ContentView: View {
                 
                 Text("Enter your email...")
                     .placeholderText()
+                
+                Text("Bordered Text")
+                    .ifBorder(true, color: .red)
+                    
             }
             .padding()
         }
