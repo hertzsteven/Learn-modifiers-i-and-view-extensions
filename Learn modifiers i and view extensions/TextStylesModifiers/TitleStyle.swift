@@ -20,3 +20,34 @@ struct TitleStyle: ViewModifier {
             .multilineTextAlignment(alignment)
     }
 }
+
+// MARK: - View Extension
+
+extension View {
+    /// Applies a bold title style with customizable color and alignment.
+    /// - Parameters:
+    ///   - color: The text color (default: `.primary`)
+    ///   - alignment: The text alignment (default: `.leading`)
+    func titleStyle(
+        color: Color = .primary,
+        alignment: TextAlignment = .leading
+    ) -> some View {
+        modifier(TitleStyle(color: color, alignment: alignment))
+    }
+}
+
+// MARK: - Preview
+
+#Preview {
+    VStack(alignment: .leading, spacing: 20) {
+        Text("Default Title")
+            .titleStyle()
+        
+        Text("Centered Blue Title")
+            .titleStyle(color: .blue, alignment: .center)
+        
+        Text("Red Title")
+            .titleStyle(color: .red)
+    }
+    .padding()
+}
